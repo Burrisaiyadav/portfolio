@@ -15,6 +15,22 @@ export default function Navbar({ onOpenContact, onOpenResume }) {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    if (mobileMenuOpen) {
+      document.body.style.overflow = 'hidden';
+      window.addEventListener('keydown', handleKeyDown);
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [mobileMenuOpen]);
+
   const navLinks = [
     { label: 'Overview', href: '#overview' },
     { label: 'Intelligence', href: '#intelligence' },
@@ -53,9 +69,8 @@ export default function Navbar({ onOpenContact, onOpenResume }) {
 
           <button
             onClick={downloadResumePDF}
-            className="btn-nav-primary"
+            className="btn-nav-primary nav-resume-btn"
             title="Download PDF Resume"
-            style={{ background: 'linear-gradient(135deg, #f06a38, #ff9f43)', color: '#ffffff' }}
           >
             <Download size={14} />
             <span>Resume</span>
@@ -63,8 +78,8 @@ export default function Navbar({ onOpenContact, onOpenResume }) {
 
           <button
             onClick={onOpenContact}
-            className="btn-hero-dark"
-            style={{ padding: '7px 14px', fontSize: '13px' }}
+            className="btn-hero-dark nav-contact-btn"
+            title="Open Contact Dialog"
           >
             <Send size={13} />
             <span>Contact</span>
@@ -81,89 +96,49 @@ export default function Navbar({ onOpenContact, onOpenResume }) {
         </div>
       </nav>
 
-      {/* Mobile Dropdown Menu */}
+      {/* Mobile Backdrop and Menu */}
       {mobileMenuOpen && (
-        <div
-          style={{
-            position: 'fixed',
-            top: '75px',
-            left: '20px',
-            right: '20px',
-            background: 'rgba(17, 17, 19, 0.98)',
-            backdropFilter: 'blur(20px)',
-            borderRadius: '24px',
-            border: '1px solid rgba(255, 255, 255, 0.15)',
-            padding: '24px',
-            boxShadow: '0 20px 50px rgba(0,0,0,0.5)',
-            zIndex: 999,
-            display: 'flex',
-            flexDirection: 'column',
-            gap: '12px',
-          }}
-        >
-          {navLinks.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              onClick={() => setMobileMenuOpen(false)}
-              style={{
-                color: '#ffffff',
-                fontSize: '16px',
-                fontWeight: '600',
-                padding: '10px 14px',
-                borderRadius: '12px',
-                background: 'rgba(255, 255, 255, 0.05)',
-              }}
-            >
-              {link.label}
-            </a>
-          ))}
+        <>
+          <div
+            className="mobile-nav-backdrop"
+            onClick={() => setMobileMenuOpen(false)}
+          />
+          <div className="mobile-nav-drawer">
+            <div className="mobile-nav-links">
+              {navLinks.map((link) => (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="mobile-nav-link"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
 
-          <div style={{ display: 'flex', gap: '10px', marginTop: '10px' }}>
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                downloadResumePDF();
-              }}
-              style={{
-                flex: 1,
-                padding: '12px',
-                borderRadius: '12px',
-                background: '#ffffff',
-                color: '#111113',
-                fontWeight: '700',
-                fontSize: '14px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '6px',
-              }}
-            >
-              <Download size={16} /> Download Resume
-            </button>
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onOpenContact();
-              }}
-              style={{
-                flex: 1,
-                padding: '12px',
-                borderRadius: '12px',
-                background: 'linear-gradient(135deg, #f06a38, #ff9f43)',
-                color: '#ffffff',
-                fontWeight: '700',
-                fontSize: '14px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '6px',
-              }}
-            >
-              <Send size={16} /> Contact
-            </button>
+            <div className="mobile-nav-actions">
+              <button
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  downloadResumePDF();
+                }}
+                className="mobile-nav-btn mobile-nav-btn-light"
+              >
+                <Download size={16} /> Download Resume
+              </button>
+              <button
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenContact();
+                }}
+                className="mobile-nav-btn mobile-nav-btn-primary"
+              >
+                <Send size={16} /> Contact
+              </button>
+            </div>
           </div>
-        </div>
+        </>
       )}
     </header>
   );

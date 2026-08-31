@@ -291,8 +291,8 @@ CERTIFICATIONS:
 
   return (
     <div className="modal-backdrop" onClick={onClose}>
-      <div className="modal-dialog" style={{ maxWidth: '800px' }} onClick={(e) => e.stopPropagation()}>
-        <div className="modal-header">
+      <div className="modal-dialog modal-dialog-lg" onClick={(e) => e.stopPropagation()}>
+        <div className="modal-header modal-header-wrap">
           <div>
             <h3 style={{ fontSize: '20px', fontWeight: '800' }}>Curriculum Vitae</h3>
             <p style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
@@ -300,16 +300,16 @@ CERTIFICATIONS:
             </p>
           </div>
 
-          <div style={{ display: 'flex', gap: '8px' }}>
-            <button onClick={downloadResumePDF} className="btn-hero-dark" style={{ padding: '6px 12px', fontSize: '12px' }}>
+          <div className="modal-header-actions">
+            <button onClick={downloadResumePDF} className="btn-hero-dark modal-action-btn">
               <Download size={13} />
               <span>Download PDF</span>
             </button>
-            <button onClick={handleCopyText} className="btn-hero-outline" style={{ padding: '6px 12px', fontSize: '12px' }}>
+            <button onClick={handleCopyText} className="btn-hero-outline modal-action-btn">
               <Copy size={13} />
               <span>{copied ? 'Copied!' : 'Copy Text'}</span>
             </button>
-            <button className="modal-close-btn" onClick={onClose}>
+            <button className="modal-close-btn" onClick={onClose} aria-label="Close modal">
               <X size={18} />
             </button>
           </div>
