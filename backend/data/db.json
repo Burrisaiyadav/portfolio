@@ -1,0 +1,108 @@
+{
+  "projects": [
+    {
+      "id": "project-1",
+      "title": "AI-Powered Rural Workforce & AgTech Platform",
+      "description": "Full-stack AI application connecting daily wage workers, farmers, and machinery providers with intelligent matching.",
+      "longDescription": "Developed an end-to-end scalable platform connecting rural workers, farmers, and equipment owners through real-time AI job matching, geospatial radius filtering, secure JWT authentication, and robust PostgreSQL database schemas. Includes multilingual accessibility, location mapping, and scheduling engine.",
+      "tags": [
+        "React.js",
+        "TypeScript",
+        "PostgreSQL",
+        "JWT",
+        "Google Maps API",
+        "AI Matching"
+      ],
+      "category": "AI & Full Stack",
+      "demoUrl": "https://github.com/Burrisaiyadav",
+      "githubUrl": "https://github.com/Burrisaiyadav",
+      "featured": true,
+      "imageUrl": "linear-gradient(135deg, #134e5e 0%, #71b280 100%)",
+      "impact": "Empowering 1000+ daily wage earners and farm mechanization"
+    },
+    {
+      "id": "project-2",
+      "title": "Hand Gesture Music Controller",
+      "description": "Real-time computer vision application enabling touchless music control through dynamic hand gestures.",
+      "longDescription": "Built an interactive Human-Computer Interaction (HCI) system utilizing MediaPipe Hands for 21-keypoint 3D landmark detection and OpenCV for real-time video stream processing. Implemented custom spatial geometric algorithms for dynamic gesture recognition (pinch, swipe, palm open, volume dial) with ultra-low latency (<12ms).",
+      "tags": [
+        "Python",
+        "OpenCV",
+        "MediaPipe",
+        "NumPy",
+        "HCI"
+      ],
+      "category": "Computer Vision",
+      "demoUrl": "https://github.com/Burrisaiyadav",
+      "githubUrl": "https://github.com/Burrisaiyadav",
+      "featured": true,
+      "imageUrl": "linear-gradient(135deg, #654ea3 0%, #eaafc8 100%)",
+      "impact": "Sub-15ms real-time gesture latency & 98% tracking accuracy"
+    },
+    {
+      "id": "project-3",
+      "title": "Artikin — AI Creative Ecosystem",
+      "description": "AI-powered creative industry platform with generative tools, NLP curation, and talent discovery.",
+      "longDescription": "Co-founded and led a team of 10+ engineers to architect a production-ready creative platform. Integrated LLM pipelines, computer vision aesthetic analysis, and generative workflows for creator engagement. Successfully led the technical pitch that attracted an international investment proposal from Ireland.",
+      "tags": [
+        "LLMs",
+        "NLP",
+        "Generative AI",
+        "Computer Vision",
+        "React",
+        "Team Leadership"
+      ],
+      "category": "AI Product Innovation",
+      "demoUrl": "https://github.com/Burrisaiyadav",
+      "githubUrl": "https://github.com/Burrisaiyadav",
+      "featured": true,
+      "imageUrl": "linear-gradient(135deg, #f7797d 0%, #FBD786 50%, #C6FFDD 100%)",
+      "impact": "Attracted international investment proposal (Ireland) & 10+ team members"
+    },
+    {
+      "id": "project-4",
+      "title": "TrustPay — Guidewire Hackathon Gateway",
+      "description": "High-concurrency payment gateway application with real-time verification and automated order management.",
+      "longDescription": "Engineered a fault-tolerant payment orchestration platform during the Guidewire Hackathon. Implemented secure webhook listener endpoints, double-entry ledger database transactions in SQL, Spring Boot microservices, and end-to-end Razorpay integration with automated retry mechanisms.",
+      "tags": [
+        "React.js",
+        "Spring Boot",
+        "SQL",
+        "Razorpay",
+        "REST APIs"
+      ],
+      "category": "Fintech & Security",
+      "demoUrl": "https://github.com/Burrisaiyadav",
+      "githubUrl": "https://github.com/Burrisaiyadav",
+      "featured": true,
+      "imageUrl": "linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%)",
+      "impact": "Guidewire Hackathon finalist with secure end-to-end transaction flows"
+    }
+  ],
+  "messages": [
+    {
+      "id": "msg-1788150955564",
+      "name": "sai",
+      "email": "burrisai42@gmail.com",
+      "subject": "collab",
+      "message": "collab",
+      "date": "2026-08-31T04:35:55.564Z",
+      "read": false
+    },
+    {
+      "id": "msg-1788151339036",
+      "name": "Test User",
+      "email": "testuser@gmail.com",
+      "subject": "Test Subject",
+      "message": "This is a test message to verify the contact form functionality.",
+      "date": "2026-08-31T04:42:19.036Z",
+      "read": false
+    }
+  ],
+  "stats": {
+    "views": 2488,
+    "messagesCount": 2,
+    "projectsCount": 4,
+    "visitors": 918
+  }
+}
