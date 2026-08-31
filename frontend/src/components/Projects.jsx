@@ -77,35 +77,38 @@ export default function Projects({ onSelectProject }) {
 
                 {/* Card Actions */}
                 <div className="project-card-actions" onClick={(e) => e.stopPropagation()}>
+                  {project.demoUrl && (
+                    <a
+                      href={project.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-project-action"
+                      style={{ background: 'linear-gradient(135deg, #f06a38, #ff9f43)', color: '#ffffff' }}
+                      title="Open Live Application"
+                    >
+                      <ExternalLink size={13} />
+                      <span>Live Demo</span>
+                    </a>
+                  )}
+
                   <button
                     className="btn-project-action"
                     onClick={() => onSelectProject(project)}
+                    title="View System Architecture"
                   >
-                    <span>View Architecture</span>
-                    <ArrowUpRight size={14} />
+                    <span>Architecture</span>
+                    <ArrowUpRight size={13} />
                   </button>
 
                   <a
                     href={project.githubUrl}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="btn-project-icon"
                     title="View Source on GitHub"
                   >
                     <GithubIcon size={16} />
                   </a>
-
-                  {project.demoUrl && (
-                    <a
-                      href={project.demoUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="btn-project-icon"
-                      title="Live Demonstration / Repository"
-                    >
-                      <ExternalLink size={16} />
-                    </a>
-                  )}
                 </div>
               </div>
             </div>

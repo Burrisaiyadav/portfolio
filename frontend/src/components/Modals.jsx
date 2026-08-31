@@ -212,12 +212,25 @@ export function ProjectModal({ project, onClose }) {
             ))}
           </div>
 
-          <div style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end', borderTop: '1px solid var(--border-subtle)', paddingTop: '20px' }}>
+          <div style={{ display: 'flex', gap: '12px', justifyContent: 'flex-end', borderTop: '1px solid var(--border-subtle)', paddingTop: '20px', flexWrap: 'wrap' }}>
+            {project.demoUrl && (
+              <a
+                href={project.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-hero-dark"
+                style={{ background: 'linear-gradient(135deg, #f06a38, #ff9f43)', fontSize: '13.5px', padding: '10px 20px', color: '#ffffff' }}
+              >
+                <ExternalLink size={15} />
+                <span>🚀 Launch Live Demo</span>
+              </a>
+            )}
+
             <a
               href={project.githubUrl}
               target="_blank"
-              rel="noreferrer"
-              className="btn-hero-dark"
+              rel="noopener noreferrer"
+              className="btn-hero-outline"
               style={{ fontSize: '13.5px', padding: '10px 18px' }}
             >
               <GithubIcon size={15} />

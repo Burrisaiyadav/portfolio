@@ -29,7 +29,7 @@ export default function Navbar({ onOpenContact, onOpenResume }) {
       <nav className={`capsule-nav ${scrolled ? 'nav-scrolled' : ''}`}>
         {/* Brand Logo */}
         <a href="#overview" className="nav-brand">
-          <div className="brand-icon">V</div>
+          <div className="brand-icon"></div>
           <span className="brand-text">Vishnu Sai</span>
         </a>
 

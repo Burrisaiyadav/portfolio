@@ -29,7 +29,7 @@ export default function Footer({ onOpenContact, onOpenResume }) {
           {/* Brand & Bio */}
           <div className="footer-brand-bio">
             <div className="footer-logo">
-              <div className="brand-icon" style={{ width: '28px', height: '28px', fontSize: '12px' }}>V</div>
+              <div className="brand-icon" style={{ width: '28px', height: '28px' }}></div>
               <span>{personalInfo.shortName}</span>
             </div>
             <p className="footer-bio-text">
