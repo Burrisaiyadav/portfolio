@@ -111,11 +111,25 @@ export default function Footer({ onOpenContact, onOpenResume }) {
             © {new Date().getFullYear()} {personalInfo.name}. All rights reserved.
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-            <span style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: '#9ba1b0', fontSize: '11px' }}>
-              <Activity size={12} color="#10b981" />
-              <span>{stats.views.toLocaleString()} Total Impressions</span>
-            </span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
+            <div
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '8px',
+                background: 'rgba(255, 255, 255, 0.06)',
+                border: '1px solid rgba(255, 255, 255, 0.12)',
+                padding: '5px 14px',
+                borderRadius: '999px',
+                fontSize: '11.5px',
+                color: '#e2e8f0',
+              }}
+            >
+              <span className="status-dot" style={{ width: '6px', height: '6px', background: '#10b981', display: 'inline-block' }}></span>
+              <span><strong>{stats.views.toLocaleString()}</strong> Views</span>
+              <span style={{ color: 'rgba(255,255,255,0.3)' }}>•</span>
+              <span><strong>{stats.visitors.toLocaleString()}</strong> Visitors</span>
+            </div>
 
             <button
               onClick={scrollToTop}
@@ -129,6 +143,7 @@ export default function Footer({ onOpenContact, onOpenResume }) {
                 background: 'rgba(255, 255, 255, 0.08)',
                 padding: '6px 12px',
                 borderRadius: '999px',
+                transition: '0.2s',
               }}
             >
               <span>Back to Top</span>
