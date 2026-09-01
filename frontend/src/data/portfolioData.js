@@ -157,7 +157,7 @@ export const projectsData = [
       "Co-founded and architected the AI capabilities for Artikin. Integrated LLM pipelines for portfolio summarization, computer vision aesthetic analysis, and generative workflows for creator engagement. Successfully led the pitch that attracted an international investment proposal from Ireland.",
     stack: ["LLMs", "NLP", "Generative AI", "Computer Vision", "React", "JavaScript"],
     githubUrl: "https://github.com/Burrisaiyadav/Artikin-launch",
-    demoUrl: "https://artikin-blog.vercel.app",
+    demoUrl: "https://artikin.com",
     impact: "Attracted Ireland Investment Proposal & scaled to 10+ team members",
     featured: true,
     visualGradient: "linear-gradient(135deg, #1e3c72 0%, #2a5298 100%)",
