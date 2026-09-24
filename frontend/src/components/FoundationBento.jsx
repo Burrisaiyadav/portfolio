@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Cpu, Terminal, Shield, Zap, Sparkles, CheckCircle, RefreshCw } from 'lucide-react';
+import { Sparkles, RefreshCw, CheckCircle2, ShieldCheck, Zap, Eye, Cpu, Database, Cloud, ArrowRight } from 'lucide-react';
 
 export default function FoundationBento() {
   const [activeTab, setActiveTab] = useState('match');
@@ -11,12 +11,21 @@ export default function FoundationBento() {
     setTimeout(() => {
       setSimStep((prev) => (prev + 1) % 3);
       setIsProcessing(false);
-    }, 600);
+    }, 450);
   };
 
   return (
     <section id="foundation" className="foundation-section">
       <div className="container">
+        {/* Section Header */}
+        <div className="section-header-center">
+          <h2>The intelligent foundation for your products</h2>
+          <p>
+            Architected for concurrency, sub-15ms computer vision pipelines, and cryptographic fintech ledger security.
+          </p>
+        </div>
+
+        {/* 2-Column Bento Grid */}
         <div className="foundation-grid">
           {/* Left Column: Interactive Simulation Card */}
           <div className="foundation-demo-card">
@@ -24,19 +33,19 @@ export default function FoundationBento() {
             <div className="sim-nav-tabs">
               <button
                 className={`sim-tab-btn ${activeTab === 'match' ? 'active' : ''}`}
-                onClick={() => setActiveTab('match')}
+                onClick={() => { setActiveTab('match'); setSimStep(0); }}
               >
                 AI Job Matcher
               </button>
               <button
                 className={`sim-tab-btn ${activeTab === 'gesture' ? 'active' : ''}`}
-                onClick={() => setActiveTab('gesture')}
+                onClick={() => { setActiveTab('gesture'); setSimStep(0); }}
               >
                 Vision Landmarks
               </button>
               <button
                 className={`sim-tab-btn ${activeTab === 'payment' ? 'active' : ''}`}
-                onClick={() => setActiveTab('payment')}
+                onClick={() => { setActiveTab('payment'); setSimStep(0); }}
               >
                 Ledger Security
               </button>
@@ -77,7 +86,7 @@ export default function FoundationBento() {
                       &gt; Euclidean Dist: 0.048 &lt; Threshold -&gt; {['PINCH_GESTURE (Volume Gain +15%)', 'AIR_CANVAS_DRAW (Color: #f06a38)', 'PALM_OPEN (Track Play/Pause)'][simStep]}
                     </div>
                     <div style={{ color: '#c084fc', marginTop: '6px' }}>
-                      &gt; Pipeline Latency: 11.2 ms
+                      &gt; Pipeline Latency: 11.2 ms | 0 Frame Drops
                     </div>
                   </div>
                 )}
@@ -105,18 +114,16 @@ export default function FoundationBento() {
 
           {/* Right Column: 3 Pillars with Vertical Indicator */}
           <div className="foundation-info-col">
-            <h2>The intelligent foundation for your products</h2>
-            
             <div className="foundation-pillars">
               <div className="pillar-item">
-                <h3 className="pillar-title">Contextual Intelligence & AI/ML</h3>
+                <h3 className="pillar-title">Contextual Intelligence & AI/ML Systems</h3>
                 <p className="pillar-desc">
-                  Designing end-to-end AI pipelines using Large Language Models, NLP embeddings, computer vision with MediaPipe, and OpenCV to automate complex human tasks with high precision.
+                  Designing end-to-end AI pipelines using Large Language Models, NLP embeddings, computer vision with MediaPipe, and OpenCV to automate complex human tasks with sub-15ms execution.
                 </p>
               </div>
 
               <div className="pillar-item">
-                <h3 className="pillar-title">Full-Stack Scalability & Architecture</h3>
+                <h3 className="pillar-title">Full-Stack Scalability & Microservice Architecture</h3>
                 <p className="pillar-desc">
                   Crafting resilient architectures with React, TypeScript, Spring Boot microservices, and PostgreSQL database schemas engineered for high concurrency, low latency, and rock-solid security.
                 </p>
@@ -128,6 +135,39 @@ export default function FoundationBento() {
                   Managing complete software lifecycles from architecture to production deployment — evidenced by co-founding Artikin (attracting Ireland funding interest) and generating ₹1 Crore client turnover.
                 </p>
               </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Row: 3 Architecture KPI Bento Cards (Matching Website Theme) */}
+        <div className="foundation-kpi-row" style={{ marginTop: '36px' }}>
+          <div className="foundation-kpi-card">
+            <div className="kpi-icon-wrap" style={{ color: '#f06a38', background: 'rgba(240, 106, 56, 0.1)' }}>
+              <Eye size={20} />
+            </div>
+            <div className="kpi-content">
+              <h4>&lt; 15ms Latency</h4>
+              <p>60 FPS MediaPipe 21-landmark tracking with sub-12ms frame compute budget.</p>
+            </div>
+          </div>
+
+          <div className="foundation-kpi-card">
+            <div className="kpi-icon-wrap" style={{ color: '#10b981', background: 'rgba(16, 185, 129, 0.1)' }}>
+              <ShieldCheck size={20} />
+            </div>
+            <div className="kpi-content">
+              <h4>Zero-Loss Security</h4>
+              <p>Cryptographic HMAC-SHA256 signature verification & double-entry SQL ledgers.</p>
+            </div>
+          </div>
+
+          <div className="foundation-kpi-card">
+            <div className="kpi-icon-wrap" style={{ color: '#38bdf8', background: 'rgba(56, 189, 248, 0.1)' }}>
+              <Cloud size={20} />
+            </div>
+            <div className="kpi-content">
+              <h4>Oracle Cloud 2025</h4>
+              <p>Certified foundations associate in Virtual Cloud Networks (VCN), compute & IAM.</p>
             </div>
           </div>
         </div>

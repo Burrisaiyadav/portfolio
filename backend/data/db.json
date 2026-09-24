@@ -100,9 +100,13 @@
     }
   ],
   "stats": {
-    "views": 3840,
+    "views": 3842,
     "messagesCount": 2,
     "projectsCount": 4,
-    "visitors": 1250
+    "visitors": 1252,
+    "uniqueVisitors": [
+      "vis_c7434oir0_muf2ut50",
+      "test-vis-001"
+    ]
   }
 }

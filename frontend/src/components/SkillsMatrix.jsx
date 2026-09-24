@@ -1,5 +1,5 @@
 import React from 'react';
-import { Brain, Code, Server, Database, Wrench, Award, CheckCircle2 } from 'lucide-react';
+import { Brain, Code, Server, Database, Wrench, Award, CheckCircle2, Sparkles, ShieldCheck } from 'lucide-react';
 import { skillsData, certifications } from '../data/portfolioData';
 
 export default function SkillsMatrix() {
@@ -16,6 +16,7 @@ export default function SkillsMatrix() {
   return (
     <section id="skills" className="skills-section">
       <div className="container">
+        {/* Section Header */}
         <div className="section-header-center">
           <h2>Technical Architecture & Stack</h2>
           <p>
@@ -23,7 +24,7 @@ export default function SkillsMatrix() {
           </p>
         </div>
 
-        {/* Skills Grid */}
+        {/* Skills 5-Card Grid */}
         <div className="skills-matrix-grid">
           {skillsData.map((category) => (
             <div key={category.category} className="skill-category-card">
@@ -43,34 +44,27 @@ export default function SkillsMatrix() {
           ))}
         </div>
 
-        {/* Certifications Row */}
-        <div style={{ marginTop: '36px', textAlign: 'center' }}>
-          <h4 style={{ fontSize: '16px', fontWeight: '700', marginBottom: '16px', color: '#111113' }}>
-            Verified Industry Certifications
+        {/* Verified Industry Certifications Row */}
+        <div className="certifications-banner-wrap">
+          <h4 className="cert-section-title">
+            <ShieldCheck size={18} color="#f06a38" />
+            <span>Verified Industry Certifications & Credentials</span>
           </h4>
 
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '16px', flexWrap: 'wrap' }}>
+          <div className="cert-pills-row">
             {certifications.map((cert, idx) => (
-              <div
-                key={idx}
-                style={{
-                  background: '#ffffff',
-                  border: '1px solid var(--border-card)',
-                  borderRadius: '999px',
-                  padding: '8px 20px',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  boxShadow: 'var(--shadow-sm)',
-                }}
-              >
-                <Award size={16} color="#f06a38" />
-                <span style={{ fontSize: '13.5px', fontWeight: '700', color: '#111113' }}>
-                  {cert.title}
-                </span>
-                <span style={{ fontSize: '12px', color: 'var(--text-secondary)' }}>
-                  ({cert.issuer})
-                </span>
+              <div key={idx} className="cert-capsule-badge">
+                <div className="cert-badge-seal">
+                  <Award size={16} color="#f06a38" />
+                </div>
+                <div className="cert-badge-texts">
+                  <span className="cert-badge-name">
+                    {cert.shortTitle || cert.title}
+                  </span>
+                  <span className="cert-badge-issuer">
+                    ({cert.issuer} &bull; {cert.year})
+                  </span>
+                </div>
               </div>
             ))}
           </div>

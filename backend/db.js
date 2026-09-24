@@ -101,16 +101,46 @@ module.exports = {
   },
 
   // Stats Operations
-  getStats: async (incrementView = false) => {
+  getStats: async () => {
     const db = await readData();
-    if (incrementView) {
-      db.stats.views += 1;
-      // Increment visitors occasionally
-      if (Math.random() > 0.7) {
-        db.stats.visitors += 1;
-      }
-      await writeData(db);
+    if (!db.stats) {
+      db.stats = { views: 3840, visitors: 1250, messagesCount: 0, projectsCount: 4, uniqueVisitors: [] };
     }
-    return db.stats;
+    return {
+      views: db.stats.views || 0,
+      visitors: db.stats.visitors || 0,
+      messagesCount: db.stats.messagesCount || 0,
+      projectsCount: db.stats.projectsCount || 4,
+    };
+  },
+
+  trackVisit: async ({ visitorId, isNewVisitor }) => {
+    const db = await readData();
+    if (!db.stats) {
+      db.stats = { views: 3840, visitors: 1250, messagesCount: 0, projectsCount: 4, uniqueVisitors: [] };
+    }
+    if (!Array.isArray(db.stats.uniqueVisitors)) {
+      db.stats.uniqueVisitors = [];
+    }
+
+    // Always increment view count for every visit / page view
+    db.stats.views = (db.stats.views || 0) + 1;
+
+    // Track unique visitor
+    const id = visitorId || `anon-${Date.now()}`;
+    if (isNewVisitor || !db.stats.uniqueVisitors.includes(id)) {
+      if (db.stats.uniqueVisitors.length > 5000) {
+        // Keep uniqueVisitors bounded to last 5000 ids to keep db lightweight
+        db.stats.uniqueVisitors.shift();
+      }
+      db.stats.uniqueVisitors.push(id);
+      db.stats.visitors = (db.stats.visitors || 0) + 1;
+    }
+
+    await writeData(db);
+    return {
+      views: db.stats.views,
+      visitors: db.stats.visitors,
+    };
   }
 };

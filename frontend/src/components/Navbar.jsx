@@ -34,8 +34,8 @@ export default function Navbar({ onOpenContact, onOpenResume }) {
   const navLinks = [
     { label: 'Overview', href: '#overview' },
     { label: 'Intelligence', href: '#intelligence' },
-    { label: 'Foundation', href: '#foundation' },
     { label: 'Projects', href: '#projects' },
+    { label: 'Apps', href: '#mobile-apps' },
     { label: 'Experience', href: '#experience' },
     { label: 'Skills', href: '#skills' },
   ];

@@ -1,22 +1,12 @@
-import React, { useEffect, useState } from 'react';
-import { Mail, Phone, ArrowUp, Sparkles, Activity } from 'lucide-react';
+import React from 'react';
+import { Mail, Phone, ArrowUp, Activity } from 'lucide-react';
+import { useSelector } from 'react-redux';
 import { GithubIcon, LinkedinIcon } from './Icons';
 import { personalInfo } from '../data/portfolioData';
 
 export default function Footer({ onOpenContact, onOpenResume }) {
-  const [stats, setStats] = useState({ views: 2480, visitors: 915 });
-
-  useEffect(() => {
-    // Fetch live views/stats from backend API if running
-    fetch('/api/stats?track=true')
-      .then((res) => res.json())
-      .then((data) => {
-        if (data && data.views) setStats(data);
-      })
-      .catch(() => {
-        // Fallback to local state if backend is offline
-      });
-  }, []);
+  // Real stats from Redux store (populated by trackVisit in App.jsx on load)
+  const { views, visitors, isLive } = useSelector((state) => state.stats);
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -78,6 +68,7 @@ export default function Footer({ onOpenContact, onOpenResume }) {
               <li><a href="#projects">Rural Workforce AI Platform</a></li>
               <li><a href="#projects">Hand Gesture Music Controller</a></li>
               <li><a href="#projects">Artikin AI Creative Venture</a></li>
+              <li><a href="#mobile-apps">Mobile Apps (Play Store & App Store)</a></li>
               <li><a href="#projects">TrustPay Guidewire Gateway</a></li>
             </ul>
           </div>
@@ -125,10 +116,20 @@ export default function Footer({ onOpenContact, onOpenResume }) {
                 color: '#e2e8f0',
               }}
             >
-              <span className="status-dot" style={{ width: '6px', height: '6px', background: '#10b981', display: 'inline-block' }}></span>
-              <span><strong>{stats.views.toLocaleString()}</strong> Views</span>
+              <span
+                className="status-dot"
+                style={{
+                  width: '6px',
+                  height: '6px',
+                  background: isLive ? '#10b981' : '#f59e0b',
+                  display: 'inline-block',
+                  boxShadow: isLive ? '0 0 6px #10b981' : 'none',
+                  animation: isLive ? 'pulse 2s infinite' : 'none',
+                }}
+              />
+              <span><strong>{views.toLocaleString()}</strong> Views</span>
               <span style={{ color: 'rgba(255,255,255,0.3)' }}>•</span>
-              <span><strong>{stats.visitors.toLocaleString()}</strong> Visitors</span>
+              <span><strong>{visitors.toLocaleString()}</strong> Visitors</span>
             </div>
 
             <button

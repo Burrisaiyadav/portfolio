@@ -130,11 +130,20 @@ app.post('/api/messages', async (req, res) => {
 // Stats
 app.get('/api/stats', async (req, res) => {
   try {
-    const increment = req.query.track === 'true';
-    const stats = await db.getStats(increment);
+    const stats = await db.getStats();
     res.json(stats);
   } catch (error) {
     res.status(500).json({ error: 'Failed to retrieve statistics' });
+  }
+});
+
+app.post('/api/stats/track', async (req, res) => {
+  try {
+    const { visitorId, isNewVisitor } = req.body || {};
+    const stats = await db.trackVisit({ visitorId, isNewVisitor });
+    res.json(stats);
+  } catch (error) {
+    res.status(500).json({ error: 'Failed to track statistics' });
   }
 });
 
