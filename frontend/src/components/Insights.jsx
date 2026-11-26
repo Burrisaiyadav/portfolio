@@ -5,24 +5,27 @@ import { achievements, educationList, certifications } from '../data/portfolioDa
 export default function Insights({ onOpenResume }) {
   const milestoneCards = [
     {
+      num: "01",
       tag: "Venture & AI Leadership",
       title: "Artikin: Co-Founder & AI Architect",
       desc: "Led a cross-functional team of 10+ members to build an AI creative platform using LLMs, NLP, and Computer Vision. Pitch successfully attracted an international investment proposal from Ireland.",
-      visualGradient: "linear-gradient(135deg, #f06a38 0%, #ff9f43 100%)",
+      visualGradient: "radial-gradient(ellipse 90% 80% at 50% 0%, rgba(238, 240, 242, 0.16) 0%, rgba(11, 12, 15, 0.98) 75%)",
       badge: "Ireland Investment Deal",
     },
     {
+      num: "02",
       tag: "Enterprise Impact",
       title: "₹1 Crore Turnover Platform",
       desc: "As a freelance full-stack engineer, architected and delivered an end-to-end scalable enterprise platform (React, Spring Boot, SQL, REST APIs), managing the entire SDLC to production.",
-      visualGradient: "linear-gradient(135deg, #10b981 0%, #059669 100%)",
+      visualGradient: "radial-gradient(ellipse 90% 80% at 50% 0%, rgba(238, 240, 242, 0.14) 0%, rgba(11, 12, 15, 0.98) 75%)",
       badge: "₹1 Cr Annual Impact",
     },
     {
+      num: "03",
       tag: "Academic & Certifications",
       title: "KL University Distinction & Cloud Certifications",
       desc: "Pursuing B.Tech in AI & Data Science with an 8.64/10 CGPA. Certified in Oracle Cloud Infrastructure 2025 and Cambridge English Certified for professional excellence.",
-      visualGradient: "linear-gradient(135deg, #1e3c72 0%, #2a5298 100%)",
+      visualGradient: "radial-gradient(ellipse 90% 80% at 50% 0%, rgba(238, 240, 242, 0.12) 0%, rgba(11, 12, 15, 0.98) 75%)",
       badge: "CGPA 8.64 / 10.0",
     },
   ];
@@ -53,17 +56,20 @@ export default function Insights({ onOpenResume }) {
                 >
                   <div
                     style={{
-                      background: 'rgba(255, 255, 255, 0.2)',
+                      background: 'rgba(238, 240, 242, 0.07)',
                       backdropFilter: 'blur(10px)',
-                      padding: '8px 16px',
+                      padding: '8px 18px',
                       borderRadius: '999px',
-                      color: '#ffffff',
-                      fontWeight: '700',
-                      fontSize: '13px',
-                      border: '1px solid rgba(255, 255, 255, 0.3)',
+                      color: '#eef0f2',
+                      fontFamily: 'var(--font-mono)',
+                      fontWeight: '500',
+                      fontSize: '12px',
+                      letterSpacing: '0.06em',
+                      border: '1px solid rgba(238, 240, 242, 0.22)',
+                      boxShadow: '0 0 24px rgba(238, 240, 242, 0.08)',
                     }}
                   >
-                    {item.badge}
+                    {item.num} &middot; {item.badge}
                   </div>
                 </div>
               </div>
@@ -84,7 +90,7 @@ export default function Insights({ onOpenResume }) {
                     gap: '6px',
                     fontSize: '13px',
                     fontWeight: '700',
-                    color: '#111113',
+                    color: 'var(--text-primary)',
                     marginTop: '8px',
                     cursor: 'pointer',
                   }}

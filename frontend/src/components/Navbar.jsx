@@ -1,16 +1,20 @@
 import React, { useState, useEffect } from 'react';
 import { Sparkles, FileText, Send, Menu, X, ArrowUpRight, Download } from 'lucide-react';
+import { BrandLogo } from './Icons';
 import { personalInfo } from '../data/portfolioData';
 import { downloadResumePDF } from '../utils/downloadResume';
 
 export default function Navbar({ onOpenContact, onOpenResume }) {
   const [scrolled, setScrolled] = useState(false);
+  const [pastHero, setPastHero] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 40);
+      setPastHero(window.scrollY > Math.max(300, window.innerHeight * 0.7));
     };
+    handleScroll();
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -41,12 +45,12 @@ export default function Navbar({ onOpenContact, onOpenResume }) {
   ];
 
   return (
-    <header className="nav-wrapper">
+    <header className={`nav-wrapper ${pastHero || mobileMenuOpen ? 'nav-wrapper--visible' : 'nav-wrapper--hidden'}`}>
       <nav className={`capsule-nav ${scrolled ? 'nav-scrolled' : ''}`}>
         {/* Brand Logo */}
         <a href="#overview" className="nav-brand">
-          <div className="brand-icon"></div>
-          <span className="brand-text">Vishnu Sai</span>
+          <BrandLogo size={20} />
+          <span className="brand-text" style={{ letterSpacing: '0.24em', textTransform: 'uppercase', fontWeight: 500, fontSize: '13px' }}>VISHNU SAI</span>
         </a>
 
         {/* Desktop Navigation Links */}

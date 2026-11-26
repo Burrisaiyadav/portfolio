@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { ExternalLink, ArrowUpRight, Sparkles, Layers, Info } from 'lucide-react';
 import { GithubIcon } from './Icons';
 import { projectsData } from '../data/portfolioData';
+import CursorGrid from './CursorGrid';
 
 export default function Projects({ onSelectProject }) {
   const [activeCategory, setActiveCategory] = useState('All');
@@ -13,8 +14,11 @@ export default function Projects({ onSelectProject }) {
     : projectsData.filter((p) => p.category === activeCategory);
 
   return (
-    <section id="projects" className="projects-section">
-      <div className="container">
+    <section id="projects" className="projects-section cursor-grid-section">
+      <div className="cursor-grid-bg" aria-hidden="true">
+        <CursorGrid />
+      </div>
+      <div className="container" style={{ position: 'relative', zIndex: 2 }}>
         {/* Section Header */}
         <div className="section-header-center">
           <h2>Built for every domain</h2>
@@ -82,8 +86,7 @@ export default function Projects({ onSelectProject }) {
                       href={project.demoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-project-action"
-                      style={{ background: 'linear-gradient(135deg, #f06a38, #ff9f43)', color: '#ffffff' }}
+                      className="btn-project-action btn-project-live"
                       title="Open Live Application"
                     >
                       <ExternalLink size={13} />

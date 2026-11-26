@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 import { trackVisit } from './store/statsSlice';
 import Navbar from './components/Navbar';
+import CustomCursor from './components/CustomCursor';
 import Hero from './components/Hero';
 import Ticker from './components/Ticker';
 import CreativeIntelligence from './components/CreativeIntelligence';
@@ -29,6 +30,9 @@ export default function App() {
 
   return (
     <div className="portfolio-app">
+      {/* Precision Custom Cursor */}
+      <CustomCursor />
+
       {/* Floating Capsule Nav */}
       <Navbar
         onOpenContact={() => setIsContactOpen(true)}

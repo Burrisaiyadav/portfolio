@@ -1,7 +1,7 @@
 import React from 'react';
 import { Mail, Phone, ArrowUp, Activity } from 'lucide-react';
 import { useSelector } from 'react-redux';
-import { GithubIcon, LinkedinIcon } from './Icons';
+import { GithubIcon, LinkedinIcon, BrandLogo } from './Icons';
 import { personalInfo } from '../data/portfolioData';
 
 export default function Footer({ onOpenContact, onOpenResume }) {
@@ -19,8 +19,8 @@ export default function Footer({ onOpenContact, onOpenResume }) {
           {/* Brand & Bio */}
           <div className="footer-brand-bio">
             <div className="footer-logo">
-              <div className="brand-icon" style={{ width: '28px', height: '28px' }}></div>
-              <span>{personalInfo.shortName}</span>
+              <BrandLogo size={22} />
+              <span style={{ letterSpacing: '0.24em', textTransform: 'uppercase', fontWeight: 500, fontSize: '13.5px' }}>VISHNU SAI</span>
             </div>
             <p className="footer-bio-text">
               Software Engineer specializing in AI & Data Science, NLP, Computer Vision, and high-concurrency full-stack architectures.
@@ -121,9 +121,9 @@ export default function Footer({ onOpenContact, onOpenResume }) {
                 style={{
                   width: '6px',
                   height: '6px',
-                  background: isLive ? '#10b981' : '#f59e0b',
+                  background: '#eef0f2',
                   display: 'inline-block',
-                  boxShadow: isLive ? '0 0 6px #10b981' : 'none',
+                  boxShadow: isLive ? '0 0 8px rgba(238, 240, 242, 0.85)' : 'none',
                   animation: isLive ? 'pulse 2s infinite' : 'none',
                 }}
               />

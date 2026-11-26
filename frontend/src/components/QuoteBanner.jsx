@@ -16,7 +16,7 @@ export default function QuoteBanner() {
             <div className="author-avatar">BV</div>
             <div className="author-info">
               <div className="author-name">{personalInfo.name}</div>
-              <div className="author-role">Co-Founder @ Artikin · AI & Software Engineer</div>
+              <div className="author-role">Co-Founder @ Artikin · AI &amp; Software Engineer</div>
             </div>
           </div>
         </div>

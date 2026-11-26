@@ -67,12 +67,12 @@ export default function FoundationBento() {
               <div className="sim-body">
                 {activeTab === 'match' && (
                   <div style={{ fontSize: '13px', lineHeight: '1.7', fontFamily: 'var(--font-mono)' }}>
-                    <div style={{ color: '#94a3b8' }}>// PostgreSQL ST_DWithin Geospatial Query | 15km Radius</div>
-                    <div style={{ color: '#38bdf8' }}>&gt; Incoming Job: Harvester Machinery Operator (Urgent)</div>
-                    <div style={{ color: '#a7f3d0' }}>
+                    <div style={{ color: 'rgba(238, 240, 242, 0.45)' }}>// PostgreSQL ST_DWithin Geospatial Query | 15km Radius</div>
+                    <div style={{ color: 'rgba(238, 240, 242, 0.85)' }}>&gt; Incoming Job: Harvester Machinery Operator (Urgent)</div>
+                    <div style={{ color: 'rgba(238, 240, 242, 0.7)' }}>
                       &gt; Matched: 4 Daily Workers in 4.2km | Confidence Score: 98.4%
                     </div>
-                    <div style={{ color: '#fbbf24', marginTop: '6px' }}>
+                    <div style={{ color: '#eef0f2', marginTop: '6px' }}>
                       &gt; State: {['Worker Radius Queried', 'SMS Dispatch Initialized', 'Escrow Contract Created'][simStep]}
                     </div>
                   </div>
@@ -80,12 +80,12 @@ export default function FoundationBento() {
 
                 {activeTab === 'gesture' && (
                   <div style={{ fontSize: '13px', lineHeight: '1.7', fontFamily: 'var(--font-mono)' }}>
-                    <div style={{ color: '#94a3b8' }}>// MediaPipe Hands: 21 3D-Landmarks | OpenCV Frame Rate: 60 FPS</div>
-                    <div style={{ color: '#38bdf8' }}>&gt; Index Tip (ID 8): [0.42, 0.65] | Thumb Tip (ID 4): [0.39, 0.61]</div>
-                    <div style={{ color: '#a7f3d0' }}>
-                      &gt; Euclidean Dist: 0.048 &lt; Threshold -&gt; {['PINCH_GESTURE (Volume Gain +15%)', 'AIR_CANVAS_DRAW (Color: #f06a38)', 'PALM_OPEN (Track Play/Pause)'][simStep]}
+                    <div style={{ color: 'rgba(238, 240, 242, 0.45)' }}>// MediaPipe Hands: 21 3D-Landmarks | OpenCV Frame Rate: 60 FPS</div>
+                    <div style={{ color: 'rgba(238, 240, 242, 0.85)' }}>&gt; Index Tip (ID 8): [0.42, 0.65] | Thumb Tip (ID 4): [0.39, 0.61]</div>
+                    <div style={{ color: 'rgba(238, 240, 242, 0.7)' }}>
+                      &gt; Euclidean Dist: 0.048 &lt; Threshold -&gt; {['PINCH_GESTURE (Volume Gain +15%)', 'AIR_CANVAS_DRAW (Mode: Luminous)', 'PALM_OPEN (Track Play/Pause)'][simStep]}
                     </div>
-                    <div style={{ color: '#c084fc', marginTop: '6px' }}>
+                    <div style={{ color: '#eef0f2', marginTop: '6px' }}>
                       &gt; Pipeline Latency: 11.2 ms | 0 Frame Drops
                     </div>
                   </div>
@@ -93,12 +93,12 @@ export default function FoundationBento() {
 
                 {activeTab === 'payment' && (
                   <div style={{ fontSize: '13px', lineHeight: '1.7', fontFamily: 'var(--font-mono)' }}>
-                    <div style={{ color: '#94a3b8' }}>// Spring Boot REST Controller | Double-Entry SQL Ledger</div>
-                    <div style={{ color: '#38bdf8' }}>&gt; Razorpay Payload: payload_9281a &lt;-&gt; Signature Validation</div>
-                    <div style={{ color: '#a7f3d0' }}>
+                    <div style={{ color: 'rgba(238, 240, 242, 0.45)' }}>// Spring Boot REST Controller | Double-Entry SQL Ledger</div>
+                    <div style={{ color: 'rgba(238, 240, 242, 0.85)' }}>&gt; Razorpay Payload: payload_9281a &lt;-&gt; Signature Validation</div>
+                    <div style={{ color: 'rgba(238, 240, 242, 0.7)' }}>
                       &gt; Crypto: HMAC-SHA256 Verified | Zero-Loss Ledger Balanced
                     </div>
-                    <div style={{ color: '#34d399', marginTop: '6px' }}>
+                    <div style={{ color: '#eef0f2', marginTop: '6px' }}>
                       &gt; Status: {['Signature Authenticated', 'SQL Transaction Committed', 'Order State Dispatched'][simStep]}
                     </div>
                   </div>
@@ -142,7 +142,7 @@ export default function FoundationBento() {
         {/* Bottom Row: 3 Architecture KPI Bento Cards (Matching Website Theme) */}
         <div className="foundation-kpi-row" style={{ marginTop: '36px' }}>
           <div className="foundation-kpi-card">
-            <div className="kpi-icon-wrap" style={{ color: '#f06a38', background: 'rgba(240, 106, 56, 0.1)' }}>
+            <div className="kpi-icon-wrap" style={{ color: '#eef0f2', background: 'rgba(238, 240, 242, 0.08)', border: '1px solid rgba(238, 240, 242, 0.16)' }}>
               <Eye size={20} />
             </div>
             <div className="kpi-content">
@@ -152,22 +152,22 @@ export default function FoundationBento() {
           </div>
 
           <div className="foundation-kpi-card">
-            <div className="kpi-icon-wrap" style={{ color: '#10b981', background: 'rgba(16, 185, 129, 0.1)' }}>
+            <div className="kpi-icon-wrap" style={{ color: '#eef0f2', background: 'rgba(238, 240, 242, 0.08)', border: '1px solid rgba(238, 240, 242, 0.16)' }}>
               <ShieldCheck size={20} />
             </div>
             <div className="kpi-content">
               <h4>Zero-Loss Security</h4>
-              <p>Cryptographic HMAC-SHA256 signature verification & double-entry SQL ledgers.</p>
+              <p>Cryptographic HMAC-SHA256 signature verification &amp; double-entry SQL ledgers.</p>
             </div>
           </div>
 
           <div className="foundation-kpi-card">
-            <div className="kpi-icon-wrap" style={{ color: '#38bdf8', background: 'rgba(56, 189, 248, 0.1)' }}>
+            <div className="kpi-icon-wrap" style={{ color: '#eef0f2', background: 'rgba(238, 240, 242, 0.08)', border: '1px solid rgba(238, 240, 242, 0.16)' }}>
               <Cloud size={20} />
             </div>
             <div className="kpi-content">
               <h4>Oracle Cloud 2025</h4>
-              <p>Certified foundations associate in Virtual Cloud Networks (VCN), compute & IAM.</p>
+              <p>Certified foundations associate in Virtual Cloud Networks (VCN), compute &amp; IAM.</p>
             </div>
           </div>
         </div>

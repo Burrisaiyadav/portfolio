@@ -1,16 +1,23 @@
 import React, { useState } from 'react';
 import { Cpu, Sparkles, Layers, Activity, ShieldCheck, Zap } from 'lucide-react';
+import WaveArcs from './WaveArcs';
 
 export default function CreativeIntelligence() {
   const [toggleActive, setToggleActive] = useState(true);
 
   return (
     <section id="intelligence" className="creative-intel-section">
-      <div className="container">
+      <div className="container" style={{ position: 'relative', zIndex: 2 }}>
         <div className="creative-intel-container">
-          {/* Central Title */}
+          {/* Central Title with full-width WaveArcs line running right between Creative & Intelligence */}
           <div className="creative-intel-center-title">
-            <h2>Creative<br />Intelligence</h2>
+            <div className="creative-intel-wave-bg" aria-hidden="true">
+              <WaveArcs />
+            </div>
+            <h2 className="creative-intel-heading">
+              <span className="creative-line-top">Creative</span>
+              <span className="creative-line-bottom">Intelligence</span>
+            </h2>
           </div>
 
           {/* Floating Card 1 (Top-Left): Model Inference & Low Latency */}
@@ -23,16 +30,17 @@ export default function CreativeIntelligence() {
                   width: '34px',
                   height: '18px',
                   borderRadius: '999px',
-                  background: toggleActive ? '#10b981' : '#ccc',
+                  background: toggleActive ? 'rgba(238, 240, 242, 0.9)' : 'rgba(238, 240, 242, 0.2)',
                   padding: '2px',
                   cursor: 'pointer',
                   transition: '0.2s',
                   display: 'flex',
                   alignItems: 'center',
-                  justifyContent: toggleActive ? 'flex-end' : 'flex-start'
+                  justifyContent: toggleActive ? 'flex-end' : 'flex-start',
+                  boxShadow: toggleActive ? '0 0 12px rgba(238, 240, 242, 0.45)' : 'none'
                 }}
               >
-                <div style={{ width: '14px', height: '14px', borderRadius: '50%', background: '#fff' }} />
+                <div style={{ width: '14px', height: '14px', borderRadius: '50%', background: toggleActive ? '#050607' : '#eef0f2' }} />
               </div>
             </div>
             <div className="float-metric">&lt; 15ms</div>
@@ -43,7 +51,7 @@ export default function CreativeIntelligence() {
           <div className="float-card float-card-top-right">
             <div className="float-card-header">
               <span className="float-card-title">Artikin AI Platform</span>
-              <span className="float-card-badge" style={{ color: '#f06a38', background: 'rgba(240, 106, 56, 0.12)' }}>
+              <span className="float-card-badge">
                 Co-Founder
               </span>
             </div>
@@ -55,7 +63,7 @@ export default function CreativeIntelligence() {
           <div className="float-card float-card-bottom-left">
             <div className="float-card-header">
               <span className="float-card-title">Enterprise Scale</span>
-              <span className="float-card-badge" style={{ color: '#10b981', background: 'rgba(16, 185, 129, 0.12)' }}>
+              <span className="float-card-badge">
                 Production
               </span>
             </div>

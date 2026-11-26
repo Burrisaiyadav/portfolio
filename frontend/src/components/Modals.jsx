@@ -184,14 +184,14 @@ export function ProjectModal({ project, onClose }) {
             </div>
           </div>
 
-          <h4 style={{ fontSize: '15px', fontWeight: '700', marginBottom: '8px', color: '#111113' }}>
+          <h4 style={{ fontSize: '15px', fontWeight: '700', marginBottom: '8px', color: 'var(--text-primary)' }}>
             Architecture & Implementation Overview
           </h4>
           <p style={{ fontSize: '14px', color: 'var(--text-secondary)', lineHeight: '1.6', marginBottom: '20px' }}>
             {project.description}
           </p>
 
-          <h4 style={{ fontSize: '15px', fontWeight: '700', marginBottom: '10px', color: '#111113' }}>
+          <h4 style={{ fontSize: '15px', fontWeight: '700', marginBottom: '10px', color: 'var(--text-primary)' }}>
             Technologies & Tools
           </h4>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '28px' }}>
@@ -219,7 +219,7 @@ export function ProjectModal({ project, onClose }) {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-hero-dark"
-                style={{ background: 'linear-gradient(135deg, #f06a38, #ff9f43)', fontSize: '13.5px', padding: '10px 20px', color: '#ffffff' }}
+                style={{ background: '#eef0f2', fontSize: '13.5px', padding: '10px 20px', color: '#050607' }}
               >
                 <ExternalLink size={15} />
                 <span>🚀 Launch Live Demo</span>
@@ -318,7 +318,7 @@ CERTIFICATIONS:
         <div className="modal-body" style={{ fontSize: '14px', lineHeight: '1.6' }}>
           {/* Header Info */}
           <div style={{ borderBottom: '1px solid var(--border-subtle)', paddingBottom: '16px', marginBottom: '20px' }}>
-            <h2 style={{ fontSize: '22px', fontWeight: '800', letterSpacing: '-0.02em', color: '#111113' }}>
+            <h2 style={{ fontSize: '22px', fontWeight: '800', letterSpacing: '-0.02em', color: 'var(--text-primary)' }}>
               {personalInfo.name}
             </h2>
             <div style={{ color: 'var(--accent-orange)', fontWeight: '700', fontSize: '13px', textTransform: 'uppercase', marginBottom: '6px' }}>
@@ -331,20 +331,20 @@ CERTIFICATIONS:
 
           {/* Summary */}
           <div style={{ marginBottom: '22px' }}>
-            <h4 style={{ fontSize: '15px', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#111113', marginBottom: '6px' }}>
+            <h4 style={{ fontSize: '15px', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--text-primary)', marginBottom: '6px' }}>
               Professional Summary
             </h4>
-            <p style={{ color: '#333742' }}>{personalInfo.summary}</p>
+            <p style={{ color: 'var(--text-secondary)' }}>{personalInfo.summary}</p>
           </div>
 
           {/* Education */}
           <div style={{ marginBottom: '22px' }}>
-            <h4 style={{ fontSize: '15px', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#111113', marginBottom: '8px' }}>
+            <h4 style={{ fontSize: '15px', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--text-primary)', marginBottom: '8px' }}>
               Education
             </h4>
             {educationList.map((edu, idx) => (
               <div key={idx} style={{ marginBottom: '10px' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: '700', color: '#111113' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: '700', color: 'var(--text-primary)' }}>
                   <span>{edu.institution}, {edu.location}</span>
                   <span style={{ color: 'var(--text-secondary)' }}>{edu.period}</span>
                 </div>
@@ -357,19 +357,19 @@ CERTIFICATIONS:
 
           {/* Achievements & Experience */}
           <div style={{ marginBottom: '22px' }}>
-            <h4 style={{ fontSize: '15px', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#111113', marginBottom: '8px' }}>
+            <h4 style={{ fontSize: '15px', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--text-primary)', marginBottom: '8px' }}>
               Achievements & Experience
             </h4>
             {achievements.map((ach) => (
               <div key={ach.id} style={{ marginBottom: '14px' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: '700', color: '#111113' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: '700', color: 'var(--text-primary)' }}>
                   <span>{ach.title}</span>
                   <span style={{ color: 'var(--text-secondary)' }}>{ach.period}</span>
                 </div>
                 <div style={{ color: 'var(--accent-orange)', fontWeight: '600', fontSize: '13px', marginBottom: '4px' }}>
                   {ach.role} — {ach.location}
                 </div>
-                <ul style={{ paddingLeft: '20px', color: '#333742', fontSize: '13.5px' }}>
+                <ul style={{ paddingLeft: '20px', color: 'var(--text-secondary)', fontSize: '13.5px' }}>
                   {ach.points.map((p, i) => (
                     <li key={i} style={{ marginBottom: '3px' }}>{p}</li>
                   ))}
@@ -380,7 +380,7 @@ CERTIFICATIONS:
 
           {/* Technical Skills */}
           <div style={{ marginBottom: '22px' }}>
-            <h4 style={{ fontSize: '15px', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#111113', marginBottom: '8px' }}>
+            <h4 style={{ fontSize: '15px', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--text-primary)', marginBottom: '8px' }}>
               Technical Skills
             </h4>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '13.5px' }}>
@@ -394,10 +394,10 @@ CERTIFICATIONS:
 
           {/* Certifications */}
           <div>
-            <h4 style={{ fontSize: '15px', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.05em', color: '#111113', marginBottom: '8px' }}>
+            <h4 style={{ fontSize: '15px', fontWeight: '800', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--text-primary)', marginBottom: '8px' }}>
               Certifications
             </h4>
-            <ul style={{ paddingLeft: '20px', color: '#333742', fontSize: '13.5px' }}>
+            <ul style={{ paddingLeft: '20px', color: 'var(--text-secondary)', fontSize: '13.5px' }}>
               {certifications.map((c, idx) => (
                 <li key={idx}><strong>{c.title}</strong> — {c.issuer}</li>
               ))}

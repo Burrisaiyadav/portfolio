@@ -1,5 +1,30 @@
 import React from 'react';
 
+export function BrandLogo({ size = 22 }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 32 32"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      style={{ filter: 'drop-shadow(0 0 8px rgba(238, 240, 242, 0.35))' }}
+    >
+      <path
+        d="M4 6.5L16 26.5L28 6.5H4Z"
+        stroke="#eef0f2"
+        strokeWidth="2.2"
+        strokeLinejoin="miter"
+      />
+      <path
+        d="M10.5 10.2L16 19.5L21.5 10.2H10.5Z"
+        fill="#eef0f2"
+      />
+    </svg>
+  );
+}
+
 export function GithubIcon({ size = 18, className = '', color = 'currentColor' }) {
   return (
     <svg

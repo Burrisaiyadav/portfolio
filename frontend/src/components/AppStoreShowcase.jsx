@@ -11,11 +11,15 @@ import {
 } from 'lucide-react';
 import { GooglePlayIcon, AppleStoreIcon } from './Icons';
 import { deployedApps } from '../data/portfolioData';
+import CursorGrid from './CursorGrid';
 
 export default function AppStoreShowcase() {
   return (
-    <section id="mobile-apps" className="mobile-apps-section">
-      <div className="container">
+    <section id="mobile-apps" className="mobile-apps-section cursor-grid-section">
+      <div className="cursor-grid-bg" aria-hidden="true">
+        <CursorGrid />
+      </div>
+      <div className="container" style={{ position: 'relative', zIndex: 2 }}>
         {/* Section Header */}
         <div className="section-header-center">
           <h2>Play Store & App Store Deployments</h2>
@@ -68,7 +72,7 @@ export default function AppStoreShowcase() {
                       <div key={i} className="app-highlight-item">
                         <CheckCircle2
                           size={14}
-                          color={isLive ? '#10b981' : '#f06a38'}
+                          color="#eef0f2"
                           className="highlight-check"
                         />
                         <span>{h}</span>
@@ -136,27 +140,27 @@ export default function AppStoreShowcase() {
         {/* Engineering Highlights Bar */}
         <div className="mobile-release-footer-bar">
           <div className="release-protocol-item">
-            <div className="protocol-icon" style={{ background: 'rgba(240, 106, 56, 0.12)', color: '#f06a38' }}>
+            <div className="protocol-icon" style={{ background: 'rgba(238, 240, 242, 0.08)', color: '#eef0f2', border: '1px solid rgba(238, 240, 242, 0.16)' }}>
               <Smartphone size={18} />
             </div>
             <div>
-              <h5>Native & Cross-Platform</h5>
+              <h5>Native &amp; Cross-Platform</h5>
               <p>React Native, TypeScript, and high-performance native modules</p>
             </div>
           </div>
 
           <div className="release-protocol-item">
-            <div className="protocol-icon" style={{ background: 'rgba(16, 185, 129, 0.12)', color: '#10b981' }}>
+            <div className="protocol-icon" style={{ background: 'rgba(238, 240, 242, 0.08)', color: '#eef0f2', border: '1px solid rgba(238, 240, 242, 0.16)' }}>
               <ShieldCheck size={18} />
             </div>
             <div>
-              <h5>Keystore & Play Integrity</h5>
-              <p>Cryptographic AAB signing & Play Integrity verification</p>
+              <h5>Keystore &amp; Play Integrity</h5>
+              <p>Cryptographic AAB signing &amp; Play Integrity verification</p>
             </div>
           </div>
 
           <div className="release-protocol-item">
-            <div className="protocol-icon" style={{ background: 'rgba(56, 189, 248, 0.12)', color: '#38bdf8' }}>
+            <div className="protocol-icon" style={{ background: 'rgba(238, 240, 242, 0.08)', color: '#eef0f2', border: '1px solid rgba(238, 240, 242, 0.16)' }}>
               <DownloadCloud size={18} />
             </div>
             <div>
